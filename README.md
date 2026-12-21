@@ -1,6 +1,6 @@
 # HEPPIFY
 
-A single-screen landing page built with Vite, TypeScript, Three.js and GLSL.
+A scroll-driven landing page built with Vite, TypeScript, Three.js and GLSL.
 
 ## Local development
 
@@ -22,11 +22,15 @@ or server functions are required.
 ## Artwork
 
 - The SVG in `index.html` defines the wordmark. Its entrance and responsive
-  layout live in `src/style.css`.
+  layout live in `src/style.css`. The tagline uses local Latin subsets of Inter
+  Tight and Instrument Serif. Their licenses are in `public/fonts/`.
+- `src/scroll.ts` maps native scroll progress to the wordmark, tagline and
+  sculpture. The CSS layout of `.loop` defines the final pose on each screen.
 - `src/sculpture.ts` manages the camera, pointer response, resolution and render
   loop. Rendering pauses when the tab is hidden.
 - `src/shaders/form.vert.glsl` deforms a UV grid into a closed loop.
   `src/shaders/metal.frag.glsl` generates the studio reflections.
-- `public/sculpture.webp` is a square still of the opening pose without the
-  lettering. It remains visible when reduced motion is enabled or WebGL 2
-  is unavailable. Refresh it after significant changes to the shaders.
+- `public/sculpture.webp` and `public/loop.webp` show the opening and closing
+  poses without lettering. Reduced motion and JavaScript-free browsing use
+  two stacked scenes. Without WebGL 2, the animation crossfades the stills.
+  Refresh both images after significant changes to the shaders.

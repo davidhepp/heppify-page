@@ -1,4 +1,5 @@
 uniform float uTime;
+uniform float uReveal;
 uniform vec2 uPointer;
 varying vec3 vNormalView;
 varying vec3 vPositionView;
@@ -32,6 +33,18 @@ vec3 surface(vec2 param) {
   p.xy = turn(0.82 + 0.31*sin(t*0.65)) * p.xy;
   p.xz = turn(-0.15 + 0.21*sin(t*0.75) + uPointer.x*0.13) * p.xz;
   p.xy += vec2(0.085, 0.07) * cos(t - 0.32);
+  // Unwind the loop into a tall figure eight. Rotate the two halves in
+  // opposite directions so the crossover has real depth.
+  float bend = 1.65*sin(u) + 0.18*sin(t);
+  vec2 ribbon = turn(1.0*u + 0.63*sin(3.0*u + t) + 0.5*t)
+      * vec2(0.39*cos(v), 0.22*sin(v)) * folds;
+  vec3 loop = vec3((0.72+ribbon.x)*cos(u), (1.13+ribbon.x)*sin(u), ribbon.y);
+  loop.xz = turn(bend + 1.48) * loop.xz;
+  loop.xy = turn(-0.41 + 0.13*sin(t*0.7)) * loop.xy;
+  loop.yz = turn(0.16*sin(t) - uPointer.y*0.15) * loop.yz;
+  loop.xz = turn(uPointer.x*0.22) * loop.xz;
+  p = mix(p, loop, uReveal);
+
   vec2 d = p.xy - uPointer*1.65;
   p.z += 0.16 * exp(-4.0 * dot(d,d));
   // Ease the most extreme folds back into the frame.

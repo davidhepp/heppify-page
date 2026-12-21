@@ -1,18 +1,37 @@
-body {
-  margin: 0;
-  background: #000;
-  color: #fff;
-  overflow: hidden;
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/inter-tight.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
 }
 
-main {
-  position: fixed;
-  inset: 0;
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+
+html {
+  background: #000;
+  color: #fff;
+  --gutter: 7vw;
+  --cue-space: max(-8px, 4.5vh - 24px, env(safe-area-inset-bottom));
+}
+
+body, h1, h2 {
+  margin: 0;
+}
+
+/* Static layout for reduced motion and browsers without JavaScript. */
+.stage {
   display: grid;
-  grid-template: 100% / 100%;
+  grid-template: repeat(2, 100vh) / 100%;
+  grid-template-rows: repeat(2, 100dvh);
   place-items: center;
   overflow: hidden;
-  user-select: none;
+  position: relative;
+  isolation: isolate;
 }
 
 .sculpture, h1 {
@@ -21,11 +40,22 @@ main {
 
 .sculpture {
   width: min(118vh, 105vw);
-  height: min(108vh, 143vw);
+  height: min(104vh, 143vw);
   width: min(118dvh, 105vw);
-  height: min(108dvh, 143vw);
+  height: min(104dvh, 143vw);
   background: url('/sculpture.webp') center / 100% 100% no-repeat;
   pointer-events: none;
+  z-index: -1;
+}
+
+/* The second pose also defines the destination for the live canvas. */
+.loop {
+  grid-area: 2 / 1;
+  width: min(68vw, 100dvh);
+  height: min(84vw, 94dvh);
+  transform: translateX(23vw);
+  background: url('/loop.webp') center / 100% 100% no-repeat;
+  z-index: -1;
 }
 
 canvas:not(.active) {
@@ -40,7 +70,6 @@ canvas, svg {
 
 h1 {
   position: relative;
-  margin: 0;
   width: min(87vw, max(62vw, 91vh), 136vh);
   width: min(87vw, max(62vw, 91dvh), 136dvh);
   aspect-ratio: 619 / 100;
@@ -54,33 +83,172 @@ h1 span {
   clip-path: inset(50%);
 }
 
-svg {
+h1 svg {
   overflow: visible;
 }
 
+h2 {
+  display: flex;
+  flex-direction: column;
+  grid-area: 2 / 1;
+  justify-self: start;
+  margin-left: var(--gutter);
+  white-space: nowrap;
+  font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  font-size: min(9.9vw, 15.4vh);
+  line-height: 1.05;
+  letter-spacing: -.027em;
+}
+
+h2 em {
+  width: fit-content;
+  font-family: 'Instrument Serif', 'Times New Roman', Times, serif;
+  font-weight: 400;
+  font-size: 1.15em;
+  line-height: 1.04;
+  padding: .18em .15em .26em .04em;
+  margin: -.18em -.15em -.26em -.04em;
+  letter-spacing: -.016em;
+  color: #d3d5de;
+  background: linear-gradient(156deg, #fff 20%, #acb7ca 45%, #f8f6f5 66%, #a1a1ad 86%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cue[hidden] {
+  display: none;
+}
+
+.cue {
+  position: absolute;
+  left: 50%;
+  margin-left: -24px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #ddd;
+  opacity: .8;
+}
+
+.cue svg {
+  width: 18px;
+  height: min(29px, 3.8vh);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.15;
+}
+
+.down {
+  bottom: calc(50% + var(--cue-space));
+}
+
+.up {
+  bottom: var(--cue-space);
+  transform: rotate(180deg);
+}
+
+.cue:focus-visible {
+  outline: 1px solid;
+  border-radius: 50%;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  h2 {
+    font-size: min(19.2vw, 11.4dvh);
+    align-self: end;
+    margin-bottom: 12dvh;
+  }
+
+  .loop {
+    width: min(98vw, 68dvh);
+    height: min(115vw, 53dvh);
+    transform: translate(4vw, -23dvh);
+  }
+}
+
+/* One pinned viewport. Native scrolling supplies the timeline. */
+.scrolling main {
+  position: relative;
+  height: 235vh;
+  height: calc(100dvh + 135svh);
+}
+
+.scrolling .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  grid-template-rows: 100%;
+}
+
+.scrolling .loop {
+  grid-area: 1 / 1;
+  background: none;
+  visibility: hidden;
+}
+
+.scrolling .sculpture:has(canvas:not(.active))::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/loop.webp') center / 100% 100% no-repeat;
+  opacity: var(--turn);
+}
+
+.scrolling .sculpture {
+  position: relative;
+}
+
+.scrolling h2 {
+  grid-area: 1 / 1;
+}
+
+.scrolling .down {
+  bottom: var(--cue-space);
+}
+
+.scrolling #statement {
+  position: absolute;
+  bottom: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .sculpture {
     animation: arrive 2.2s cubic-bezier(.16,.76,.24,1) backwards;
   }
 
-  h1 {
+  h1 svg {
     animation: focus 1.65s cubic-bezier(.16,.78,.2,1) .14s backwards;
   }
 
-  path {
+  h1 path {
     animation: settle 1.75s cubic-bezier(.19,.85,.2,1) backwards;
   }
 
-  path:nth-child(1) { --offset: -6%; }
-  path:nth-child(2) { --offset: -4%; }
-  path:nth-child(3) { --offset: -2%; }
-  path:nth-child(5) { --offset: 2%; }
-  path:nth-child(6) { --offset: 4%; }
-  path:nth-child(7) { --offset: 6%; }
+  h1 path:nth-child(1) { --offset: -6%; }
+  h1 path:nth-child(2) { --offset: -4%; }
+  h1 path:nth-child(3) { --offset: -2%; }
+  h1 path:nth-child(5) { --offset: 2%; }
+  h1 path:nth-child(6) { --offset: 4%; }
+  h1 path:nth-child(7) { --offset: 6%; }
+
+  .down svg {
+    animation: hint 3.2s ease-in-out infinite;
+  }
+
+  .cue:hover {
+    color: #fff;
+  }
 }
 
 @keyframes arrive {
-  from { opacity: 0; transform: scale(.88) rotate(-6deg); }
+  from { opacity: 0; scale: .88; rotate: -6deg; }
 }
 
 @keyframes focus {
@@ -90,4 +258,9 @@ svg {
 
 @keyframes settle {
   from { transform: translateX(var(--offset, 0)); }
+}
+
+@keyframes hint {
+  0%, 100% { opacity: .5; transform: translateY(-3px); }
+  50% { opacity: 1; transform: translateY(3px); }
 }

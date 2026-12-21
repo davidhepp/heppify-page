@@ -1,3 +1,4 @@
+uniform float uReveal;
 varying vec3 vNormalView;
 varying vec3 vPositionView;
 varying float vExposure;
@@ -44,6 +45,7 @@ void main() {
   color *= 0.3 + 0.7*vExposure;
   // Keep specular peaks behind the lettering below paper white.
   float clearance = smoothstep(0.19, 0.62, abs(vPositionView.y));
+  clearance = mix(clearance, 1.0, uReveal);
   color = min(color * mix(0.45, 1.0, clearance), vec3(0.54 + 0.6*clearance));
   color += 0.018*(grain-0.5)*smoothstep(0.01,0.3,color.b);
   gl_FragColor = vec4(color,1.0);

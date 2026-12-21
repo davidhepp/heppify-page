@@ -9,22 +9,37 @@
     <title>HEPPIFY</title>
   </head>
   <body>
-    <main>
-      <div class="sculpture" aria-hidden="true">
-        <canvas></canvas>
+    <main id="top">
+      <div class="stage">
+        <div class="sculpture" aria-hidden="true">
+          <canvas></canvas>
+        </div>
+        <h1>
+          <span>HEPPIFY</span>
+          <svg viewBox="0 0 619 100" fill="currentColor" aria-hidden="true">
+            <path d="M0 0H26V38H72V0H98V100H72V61H26V100H0Z"/>
+            <path d="M107 0H191V21H133V39H186V59H133V79H192V100H107Z"/>
+            <path fill-rule="evenodd" d="M199 0H251C276 0 290 13 290 35S275 71 251 71H225V100H199ZM225 21V50H249C259 50 264 45 264 35S258 21 249 21Z"/>
+            <path fill-rule="evenodd" d="M296 0H348C373 0 387 13 387 35S372 71 348 71H322V100H296ZM322 21V50H346C356 50 361 45 361 35S355 21 346 21Z"/>
+            <path d="M393 0H419V100H393Z"/>
+            <path d="M428 0H509V22H454V42H503V63H454V100H428Z"/>
+            <path d="M513 0H543L566 40L589 0H619L579 64V100H553V64Z"/>
+          </svg>
+        </h1>
+        <div class="loop" aria-hidden="true"></div>
+        <h2>
+          <span>Crafting</span>
+          <em>digital</em>
+          <span>solutions.</span>
+        </h2>
+        <a class="cue down" href="#statement" aria-label="Scroll to tagline">
+          <svg viewBox="0 0 20 32" aria-hidden="true"><path d="M10 1V30M2 22L10 30L18 22"/></svg>
+        </a>
+        <a class="cue up" href="#top" aria-label="Back to top">
+          <svg viewBox="0 0 20 32" aria-hidden="true"><path d="M10 1V30M2 22L10 30L18 22"/></svg>
+        </a>
       </div>
-      <h1>
-        <span>HEPPIFY</span>
-        <svg viewBox="0 0 619 100" fill="currentColor" aria-hidden="true">
-          <path d="M0 0H26V38H72V0H98V100H72V61H26V100H0Z"/>
-          <path d="M107 0H191V21H133V39H186V59H133V79H192V100H107Z"/>
-          <path fill-rule="evenodd" d="M199 0H251C276 0 290 13 290 35S275 71 251 71H225V100H199ZM225 21V50H249C259 50 264 45 264 35S258 21 249 21Z"/>
-          <path fill-rule="evenodd" d="M296 0H348C373 0 387 13 387 35S372 71 348 71H322V100H296ZM322 21V50H346C356 50 361 45 361 35S355 21 346 21Z"/>
-          <path d="M393 0H419V100H393Z"/>
-          <path d="M428 0H509V22H454V42H503V63H454V100H428Z"/>
-          <path d="M513 0H543L566 40L589 0H619L579 64V100H553V64Z"/>
-        </svg>
-      </h1>
+      <div id="statement"></div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

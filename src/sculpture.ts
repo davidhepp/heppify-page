@@ -1,3 +1,4 @@
+import { reveal } from './scroll'
 import {
   Mesh,
   OrthographicCamera,
@@ -22,7 +23,7 @@ export function createSculpture(canvas: HTMLCanvasElement, context: WebGL2Render
   const material = new ShaderMaterial({
     vertexShader,
     fragmentShader,
-    uniforms: { uTime: time, uPointer: { value: pointer } },
+    uniforms: { uTime: time, uReveal: reveal, uPointer: { value: pointer } },
   })
   // The vertex shader maps this UV grid onto the entire closed surface.
   const geometry = new PlaneGeometry(1, 1, 384, 128)
