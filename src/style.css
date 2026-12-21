@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+main {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.sculpture, h1 {
+  grid-area: 1 / 1;
+}
+
+.sculpture {
+  width: min(118vh, 105vw);
+  height: min(108vh, 143vw);
+  width: min(118dvh, 105vw);
+  height: min(108dvh, 143vw);
+  background: url('/sculpture.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+canvas:not(.active) {
+  visibility: hidden;
+}
+
+canvas, svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+h1 {
+  position: relative;
+  margin: 0;
+  width: min(87vw, max(62vw, 91vh), 136vh);
+  width: min(87vw, max(62vw, 91dvh), 136dvh);
+  aspect-ratio: 619 / 100;
+}
+
+h1 span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+svg {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sculpture {
+    animation: arrive 2.2s cubic-bezier(.16,.76,.24,1) backwards;
+  }
+
+  h1 {
+    animation: focus 1.65s cubic-bezier(.16,.78,.2,1) .14s backwards;
+  }
+
+  path {
+    animation: settle 1.75s cubic-bezier(.19,.85,.2,1) backwards;
+  }
+
+  path:nth-child(1) { --offset: -6%; }
+  path:nth-child(2) { --offset: -4%; }
+  path:nth-child(3) { --offset: -2%; }
+  path:nth-child(5) { --offset: 2%; }
+  path:nth-child(6) { --offset: 4%; }
+  path:nth-child(7) { --offset: 6%; }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: scale(.88) rotate(-6deg); }
+}
+
+@keyframes focus {
+  from { opacity: 0; filter: blur(12px); transform: translateY(14%); }
+  70% { opacity: 1; filter: blur(0); }
+}
+
+@keyframes settle {
+  from { transform: translateX(var(--offset, 0)); }
+}
