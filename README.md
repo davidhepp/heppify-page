@@ -13,12 +13,6 @@ npm run dev
 Run `npm run build` to type-check the project and create the static site in
 `dist/`. Use `npm run preview` to inspect that build locally.
 
-## Vercel
-
-Import the repository using the Vite preset. The build command is
-`npm run build` and the output directory is `dist`. No environment variables
-or server functions are required.
-
 ## Artwork
 
 - The SVG in `index.html` defines the wordmark. Its entrance and responsive
