@@ -7,6 +7,7 @@ const sculpture = document.querySelector<HTMLElement>('.sculpture')!
 const loop = document.querySelector<HTMLElement>('.loop')!
 const down = document.querySelector<HTMLElement>('.down')!
 const up = document.querySelector<HTMLElement>('.up')!
+const contact = document.querySelector<HTMLAnchorElement>('.contact')!
 
 // A shared uniform keeps the metal and the typography on the same timeline.
 export const reveal = { value: 0 }
@@ -34,9 +35,9 @@ function measure() {
   }
 }
 
-function showCue(cue: HTMLElement, opacity: number) {
-  cue.style.opacity = String(opacity)
-  cue.hidden = opacity === 0
+function showLink(link: HTMLElement, opacity: number) {
+  link.style.opacity = String(opacity)
+  link.hidden = opacity === 0
 }
 
 export function animateScroll() {
@@ -71,8 +72,11 @@ export function animateScroll() {
       line.style.transform = `translateY(${(1 - amount) * 56}%)`
       line.style.opacity = String(amount)
     })
-    showCue(down, 1 - smooth(0, .18, progress))
-    showCue(up, smooth(.87, 1, progress))
+    const invitation = smooth(.76, .98, progress)
+    contact.style.transform = `translateY(${12 * (1 - invitation)}px)`
+    showLink(contact, invitation)
+    showLink(down, 1 - smooth(0, .18, progress))
+    showLink(up, smooth(.87, 1, progress))
   }
 
   function scrollFraction() {
@@ -115,10 +119,10 @@ export function animateScroll() {
     window.removeEventListener('resize', resize)
     cancelAnimationFrame(frame)
     root.classList.remove('scrolling')
-    for (const element of [logo, sculpture, ...lines, down, up]) {
+    for (const element of [logo, sculpture, ...lines, down, up, contact]) {
       element.removeAttribute('style')
     }
-    down.hidden = up.hidden = false
+    down.hidden = up.hidden = contact.hidden = false
     reveal.value = 0
   }
 }

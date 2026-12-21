@@ -116,7 +116,50 @@ h2 em {
   -webkit-text-fill-color: transparent;
 }
 
-.cue[hidden] {
+.contact {
+  position: absolute;
+  left: var(--gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: .75em;
+  height: 48px;
+  font: 500 clamp(16px, 1.35vw, 22px) / 1 'Inter Tight', sans-serif;
+  letter-spacing: -.01em;
+  color: #e2e4ea;
+  text-decoration: none;
+}
+
+.contact svg {
+  width: .8em;
+  height: .8em;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.contact::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(50% - .95em);
+  height: 1px;
+  background: currentColor;
+  opacity: .35;
+}
+
+.contact:is(:hover, :focus-visible) {
+  color: #fff;
+}
+
+.contact:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+.contact:focus-visible {
+  outline: 1px solid;
+  outline-offset: 4px;
+}
+
+.contact[hidden], .cue[hidden] {
   display: none;
 }
 
@@ -144,8 +187,13 @@ h2 em {
   bottom: calc(50% + var(--cue-space));
 }
 
+.contact, .up {
+  bottom: max(0px, 8.4dvh - 24px, env(safe-area-inset-bottom));
+}
+
 .up {
-  bottom: var(--cue-space);
+  left: auto;
+  right: calc(var(--gutter) - 15px);
   transform: rotate(180deg);
 }
 
@@ -158,7 +206,7 @@ h2 em {
   h2 {
     font-size: min(19.2vw, 11.4dvh);
     align-self: end;
-    margin-bottom: 12dvh;
+    margin-bottom: max(13dvh, 78px + env(safe-area-inset-bottom));
   }
 
   .loop {
@@ -244,6 +292,14 @@ h2 em {
 
   .cue:hover {
     color: #fff;
+  }
+
+  .contact::after, .contact svg {
+    transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .contact:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
   }
 }
 
