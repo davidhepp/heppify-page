@@ -24,13 +24,16 @@ or server functions are required.
 - The SVG in `index.html` defines the wordmark. Its entrance and responsive
   layout live in `src/style.css`. The tagline uses local Latin subsets of Inter
   Tight and Instrument Serif. Their licenses are in `public/fonts/`.
-- `src/scroll.ts` maps native scroll progress to the wordmark, tagline and
-  sculpture. The CSS layout of `.loop` defines the final pose on each screen.
-- `src/sculpture.ts` manages the camera, pointer response, resolution and render
-  loop. Rendering pauses when the tab is hidden.
-- `src/shaders/form.vert.glsl` deforms a UV grid into a closed loop.
-  `src/shaders/metal.frag.glsl` generates the studio reflections.
-- `public/sculpture.webp` and `public/loop.webp` show the opening and closing
-  poses without lettering. Reduced motion and JavaScript-free browsing use
-  two stacked scenes. Without WebGL 2, the animation crossfades the stills.
-  Refresh both images after significant changes to the shaders.
+- `src/scroll.ts` maps native scroll progress to four scenes. At 0 the
+  wordmark fills the frame, 1 shows the tagline, 2 separates the three
+  disciplines, and 3 places the email inside the ring. CSS positions the
+  static art and the renderer reads its bounds at layout time.
+- `src/sculpture.ts` renders three adjoining patches on one canvas. They
+  share geometry and a clock. Rendering pauses when the tab is hidden.
+- `src/shaders/form.vert.glsl` pinches the patches at their seams, curves
+  each into a separate form, then joins them into a pointer-responsive ring.
+  `src/shaders/metal.frag.glsl` controls the three finishes and reflections.
+- The six WebP files in `public/` are still renders without lettering.
+  Reduced motion and JavaScript-free browsing use four stacked scenes.
+  Without WebGL 2, the animation crossfades the stills. Refresh them after
+  significant changes to the shaders.

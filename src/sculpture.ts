@@ -1,4 +1,4 @@
-import { reveal } from './scroll'
+import { reveal, pinch, split, dissolve, frames } from './scroll'
 import {
   Mesh,
   OrthographicCamera,
@@ -20,15 +20,22 @@ export function createSculpture(canvas: HTMLCanvasElement, context: WebGL2Render
   const pointer = new Vector2()
   const target = new Vector2()
   const time = { value: 41.5 }
-  const material = new ShaderMaterial({
-    vertexShader,
-    fragmentShader,
-    uniforms: { uTime: time, uReveal: reveal, uPointer: { value: pointer } },
+  // Three adjoining patches share a UV grid. Their ends coincide during
+  // the intro and finale, and each patch closes on itself in between.
+  const geometry = new PlaneGeometry(1, 1, 160, 112)
+  const materials = frames.map((frame, index) => {
+    const material = new ShaderMaterial({
+      vertexShader,
+      fragmentShader,
+      uniforms: {
+        uTime: time, uPointer: { value: pointer }, uFrame: frame,
+        uPart: { value: index }, uReveal: reveal, uPinch: pinch,
+        uSplit: split, uDissolve: dissolve,
+      },
+    })
+    scene.add(new Mesh(geometry, material))
+    return material
   })
-  // The vertex shader maps this UV grid onto the entire closed surface.
-  const geometry = new PlaneGeometry(1, 1, 384, 128)
-  const sculpture = new Mesh(geometry, material)
-  scene.add(sculpture)
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas
@@ -55,7 +62,6 @@ export function createSculpture(canvas: HTMLCanvasElement, context: WebGL2Render
     previous = now
     time.value += delta
     pointer.lerp(target, 1 - Math.exp(-4 * delta))
-    sculpture.position.set(pointer.x * 0.065, pointer.y * 0.065, 0)
     renderer.render(scene, camera)
     frame = requestAnimationFrame(draw)
   }
@@ -82,7 +88,7 @@ export function createSculpture(canvas: HTMLCanvasElement, context: WebGL2Render
     document.removeEventListener('pointerleave', reset)
     document.removeEventListener('visibilitychange', onVisibilityChange)
     geometry.dispose()
-    material.dispose()
+    materials.forEach(material => material.dispose())
     renderer.dispose()
   }
 }

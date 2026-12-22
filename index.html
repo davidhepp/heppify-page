@@ -13,9 +13,8 @@
   <body>
     <main id="top">
       <div class="stage">
-        <div class="sculpture" aria-hidden="true">
-          <canvas></canvas>
-        </div>
+        <canvas aria-hidden="true"></canvas>
+        <div class="sculpture" aria-hidden="true"></div>
         <h1>
           <span>HEPPIFY</span>
           <svg viewBox="0 0 619 100" fill="currentColor" aria-hidden="true">
@@ -29,25 +28,37 @@
           </svg>
         </h1>
         <div class="loop" aria-hidden="true"></div>
-        <h2>
+        <h2 class="tagline">
           <span>Crafting</span>
           <em>digital</em>
           <span>solutions.</span>
         </h2>
+        <ul class="disciplines">
+          <li><div class="piece design" aria-hidden="true"></div><span>Design.</span></li>
+          <li><div class="piece development" aria-hidden="true"></div><span>Development.</span></li>
+          <li><div class="piece innovation" aria-hidden="true"></div><span>Innovation.</span></li>
+        </ul>
+        <div class="finale">
+          <h2><span>Let's create</span><em>something.</em></h2>
+          <div class="orbit">
+            <a class="contact" href="mailto:david@heppify.de">
+              david@heppify.de
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 14L14 2M3 2H14V13"/>
+              </svg>
+            </a>
+          </div>
+        </div>
         <a class="cue down" href="#statement" aria-label="Scroll to tagline">
           <svg viewBox="0 0 20 32" aria-hidden="true"><path d="M10 1V30M2 22L10 30L18 22"/></svg>
-        </a>
-        <a class="contact" href="mailto:david@heppify.de">
-          david@heppify.de
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M2 14L14 2M3 2H14V13"/>
-          </svg>
         </a>
         <a class="cue up" href="#top" aria-label="Back to top">
           <svg viewBox="0 0 20 32" aria-hidden="true"><path d="M10 1V30M2 22L10 30L18 22"/></svg>
         </a>
       </div>
-      <div id="statement"></div>
+      <div id="statement" class="marker"></div>
+      <div id="disciplines" class="marker"></div>
+      <div id="contact" class="marker"></div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

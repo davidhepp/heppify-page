@@ -1,4 +1,9 @@
 uniform float uReveal;
+uniform float uPart;
+uniform float uSplit;
+uniform float uDissolve;
+uniform vec2 uPointer;
+uniform float uTime;
 varying vec3 vNormalView;
 varying vec3 vPositionView;
 varying float vExposure;
@@ -47,6 +52,25 @@ void main() {
   float clearance = smoothstep(0.19, 0.62, abs(vPositionView.y));
   clearance = mix(clearance, 1.0, uReveal);
   color = min(color * mix(0.45, 1.0, clearance), vec3(0.54 + 0.6*clearance));
+  float finish = uSplit * (1.0 - uDissolve);
+  if (finish > 0.0) {
+    vec3 metal;
+    if (uPart < .5) {
+      metal = sqrt(color) * vec3(1.,.96,1.03) + vec3(.12,.12,.15) * (.8 + n.y);
+    } else if (uPart < 1.5) {
+      metal = color * vec3(.69,.78,.9) + vec3(.04,.053,.073) * (1.0+n.y);
+    } else {
+      metal = color * vec3(1.2,1.03,.9) + vec3(.07,.056,.046);
+    }
+    color = mix(color,metal,finish);
+  }
+  if (uDissolve > 0.0) {
+    vec2 dir = normalize(vPositionView.xy);
+    float light = uTime*.45 + uPointer.x*1.35;
+    float sweep = dot(dir,vec2(cos(light),sin(light)));
+    float shine = pow(abs(sweep), 10.0);
+    color += uDissolve * vec3(.72,.79,.96) * (.24 + .7*shine);
+  }
   color += 0.018*(grain-0.5)*smoothstep(0.01,0.3,color.b);
   gl_FragColor = vec4(color,1.0);
 }

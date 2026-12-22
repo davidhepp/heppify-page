@@ -26,8 +26,8 @@ body, h1, h2 {
 /* Static layout for reduced motion and browsers without JavaScript. */
 .stage {
   display: grid;
-  grid-template: repeat(2, 100vh) / 100%;
-  grid-template-rows: repeat(2, 100dvh);
+  grid-template: repeat(4, 100vh) / 100%;
+  grid-template-rows: repeat(4, 100dvh);
   place-items: center;
   overflow: hidden;
   position: relative;
@@ -55,6 +55,13 @@ body, h1, h2 {
   height: min(84vw, 94dvh);
   transform: translateX(23vw);
   background: url('/loop.webp') center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   z-index: -1;
 }
 
@@ -90,15 +97,19 @@ h1 svg {
 h2 {
   display: flex;
   flex-direction: column;
-  grid-area: 2 / 1;
-  justify-self: start;
-  margin-left: var(--gutter);
+  align-items: flex-start;
   white-space: nowrap;
   font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-weight: 500;
-  font-size: min(9.9vw, 15.4vh);
   line-height: 1.05;
   letter-spacing: -.027em;
+}
+
+.tagline {
+  grid-area: 2 / 1;
+  justify-self: start;
+  margin-left: var(--gutter);
+  font-size: min(9.9vw, 15.4vh);
 }
 
 h2 em {
@@ -116,14 +127,74 @@ h2 em {
   -webkit-text-fill-color: transparent;
 }
 
-.contact {
+.disciplines {
+  grid-area: 3 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 94%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font: 500 min(3.55vw, 7dvh) / 1 'Inter Tight', sans-serif;
+  letter-spacing: -.04em;
+}
+
+.disciplines li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3dvh;
+}
+
+.piece {
+  width: min(31vw, 53dvh);
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+}
+
+.design { background-image: url('/design.webp'); }
+.development { background-image: url('/development.webp'); }
+.innovation { background-image: url('/innovation.webp'); }
+
+.finale {
+  grid-area: 4 / 1;
+  display: grid;
+  justify-items: center;
+  gap: 6dvh;
+  padding-top: 5dvh;
+}
+
+.finale h2 {
+  align-items: center;
+  font-size: min(14vw, 17dvh);
+  line-height: .98;
+  letter-spacing: -.05em;
+}
+
+.orbit {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(88vw, max(290px, 74dvh));
+  height: min(34vw, 22dvh);
+}
+
+.orbit::before {
+  opacity: var(--ring, 1);
+  content: '';
   position: absolute;
-  left: var(--gutter);
+  inset: 0;
+  background: url('/ring.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.contact {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: .75em;
   height: 48px;
-  font: 500 clamp(16px, 1.35vw, 22px) / 1 'Inter Tight', sans-serif;
+  font: 500 clamp(16px, min(2.1vw, 3.2dvh), 30px) / 1 'Inter Tight', sans-serif;
   letter-spacing: -.01em;
   color: #e2e4ea;
   text-decoration: none;
@@ -159,10 +230,6 @@ h2 em {
   outline-offset: 4px;
 }
 
-.contact[hidden], .cue[hidden] {
-  display: none;
-}
-
 .cue {
   position: absolute;
   left: 50%;
@@ -184,14 +251,11 @@ h2 em {
 }
 
 .down {
-  bottom: calc(50% + var(--cue-space));
-}
-
-.contact, .up {
-  bottom: max(0px, 8.4dvh - 24px, env(safe-area-inset-bottom));
+  bottom: calc(75% + var(--cue-space));
 }
 
 .up {
+  bottom: max(0px, 8.4dvh - 24px, env(safe-area-inset-bottom));
   left: auto;
   right: calc(var(--gutter) - 15px);
   transform: rotate(180deg);
@@ -203,11 +267,30 @@ h2 em {
 }
 
 @media (max-aspect-ratio: 1/1) {
-  h2 {
+  .tagline {
     font-size: min(19.2vw, 11.4dvh);
     align-self: end;
     margin-bottom: max(13dvh, 78px + env(safe-area-inset-bottom));
   }
+
+  .disciplines {
+    width: 96%;
+    grid-template-columns: 1fr;
+    font-size: min(7.5vw, 5dvh);
+    gap: 1.5dvh;
+  }
+
+  .disciplines li {
+    flex-direction: row;
+    justify-content: center;
+    gap: 3vw;
+  }
+
+  .disciplines span { width: 50%; }
+  .piece { width: min(42vw, 24dvh); }
+  .finale h2 { font-size: 16.3vw; }
+  .contact { font-size: clamp(17px, 5vw, 26px); }
+  .orbit { width: 94vw; height: min(38vw, 23dvh); }
 
   .loop {
     width: min(98vw, 68dvh);
@@ -216,50 +299,43 @@ h2 em {
   }
 }
 
-/* One pinned viewport. Native scrolling supplies the timeline. */
-.scrolling main {
+/* Each marker is one native scroll interval from the next. */
+main {
   position: relative;
-  height: 235vh;
-  height: calc(100dvh + 135svh);
+  --interval: 100dvh;
+}
+
+.marker { position: absolute; }
+#statement { top: var(--interval); }
+#disciplines { top: calc(2 * var(--interval)); }
+#contact { top: calc(3 * var(--interval)); }
+
+.scrolling main {
+  --interval: 130svh;
+  height: calc(100dvh + 3 * var(--interval));
 }
 
 .scrolling .stage {
   position: sticky;
   top: 0;
-  height: 100vh;
   height: 100dvh;
   grid-template-rows: 100%;
 }
 
-.scrolling .loop {
+.scrolling :is(.loop, .tagline, .disciplines, .finale) {
   grid-area: 1 / 1;
-  background: none;
+}
+
+/* Static artwork also supplies the live shader's layout measurements. */
+canvas.active ~ :is(.sculpture, .loop),
+canvas.active ~ .disciplines .piece,
+canvas.active ~ .finale .orbit::before {
   visibility: hidden;
-}
-
-.scrolling .sculpture:has(canvas:not(.active))::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/loop.webp') center / 100% 100% no-repeat;
-  opacity: var(--turn);
-}
-
-.scrolling .sculpture {
-  position: relative;
-}
-
-.scrolling h2 {
-  grid-area: 1 / 1;
+  background-image: none;
 }
 
 .scrolling .down {
   bottom: var(--cue-space);
-}
-
-.scrolling #statement {
-  position: absolute;
-  bottom: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -267,7 +343,7 @@ h2 em {
     scroll-behavior: smooth;
   }
 
-  .sculpture {
+  canvas, .sculpture {
     animation: arrive 2.2s cubic-bezier(.16,.76,.24,1) backwards;
   }
 
