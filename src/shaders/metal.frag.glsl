@@ -10,8 +10,12 @@ varying float vExposure;
 
 // A softbox with a feathered falloff on one edge and a sharp flag on the other.
 float strip(float x, float width, float focus) {
-  float aa = max(fwidth(x), 0.002);
-  return smoothstep(-aa, focus + aa, x) * (1.0 - smoothstep(focus, width + aa, x));
+  // Filter both edges across the pixel footprint. Subtracting the ramps
+  // attenuates subpixel strips instead of turning them into bright specks.
+  float aa = max(.5 * fwidth(x), .0005);
+  float rise = smoothstep(-aa, focus + aa, x);
+  float fall = smoothstep(focus - aa, width + aa, x);
+  return rise - fall;
 }
 
 void main() {
@@ -40,8 +44,13 @@ void main() {
   color += vec3(0.65,0.75,0.93) * strip(-a - 0.56,0.048,0.01);
   color += vec3(0.34,0.33,0.34) * strip(c - 0.36,0.22,0.025);
   float bands = 90.0*a + 4.0*b;
-  float comb = (0.5 + 0.5*cos(bands)) * (1.0 - smoothstep(0.8,3.0,fwidth(bands)));
-  color += film*comb*comb*strip(a-0.01,0.24,0.20)*0.4;
+  // Fade each harmonic of the fine engraving to its average as it
+  // approaches the sampling limit, preserving brightness in motion.
+  float footprint = fwidth(bands);
+  float wave = cos(bands);
+  float comb = .375 + .5*wave*(1.0 - smoothstep(1.0,3.14,footprint))
+    + .125*(2.0*wave*wave-1.0)*(1.0 - smoothstep(.5,1.57,footprint));
+  color += film*comb*strip(a-0.01,0.24,0.20)*0.4;
   color += steel*strip(a-0.83,0.21,0.028)*0.37;
   // Screen-space dithering keeps the shadows smooth on 8-bit displays.
   vec3 hash = fract(gl_FragCoord.xyx * 0.1031);

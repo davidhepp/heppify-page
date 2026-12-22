@@ -12,6 +12,8 @@ npm run dev
 
 Run `npm run build` to type-check the project and create the static site in
 `dist/`. Use `npm run preview` to inspect that build locally.
+Run `node --experimental-strip-types --test tests/quality.test.mjs` to check
+the rendering limits and frame timing logic.
 
 ## Artwork
 
@@ -22,8 +24,13 @@ Run `npm run build` to type-check the project and create the static site in
   wordmark fills the frame, 1 shows the tagline, 2 separates the three
   disciplines, and 3 places the email inside the ring. CSS positions the
   static art and the renderer reads its bounds at layout time.
-- `src/sculpture.ts` renders three adjoining patches on one canvas. They
-  share geometry and a clock. Rendering pauses when the tab is hidden.
+- `src/sculpture.ts` renders three adjoining patches on one canvas. The
+  middle patch has extra subdivisions for its ridges. Rendering pauses
+  when the tab is hidden.
+- `src/quality.ts` targets the display's pixel density up to 3× and a 4K
+  pixel budget. Sustained slow frames lower resolution in steps. Several
+  smooth seconds restore detail. Moving to a different pixel density
+  restarts at the highest supported resolution.
 - `src/shaders/form.vert.glsl` pinches the patches at their seams, curves
   each into a separate form, then joins them into a pointer-responsive ring.
   `src/shaders/metal.frag.glsl` controls the three finishes and reflections.
